@@ -1,0 +1,26 @@
+npm init -y
+npm i express
+npm i nodemon
+npm i hash
+npm i prisma @prisma6.19.0
+npm i @prisma/client@6.19.0
+npm i mysql2@3.15.3
+------------------------------
+npx prisma init  => para el orm inicializar
+
+set DATABASE_URL=mysql://root:1234@localhost:3306/inicio_sesion
+npx prisma generate
+
+creamos la carpeta de controller, servece  y routes ademas del aarchivo server,js
+
+en el server importamos loe elementos necesarios
+
+npm i cors => para permitir el acceso a la api desde otros dominios
+
+npm i bcryptjs
+
+npm install jsonwebtoken
+
+npm install jsonwebtoken @prisma/client
+
+crear archivo authMiddeware.js

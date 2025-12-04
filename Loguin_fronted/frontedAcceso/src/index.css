@@ -1,0 +1,104 @@
+/*
+  Estilos generales para centrar el formulario en la pantalla
+*/
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f4f8; /* Fondo claro y suave */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/*
+  Estilos para el contenedor principal del formulario
+*/
+.login {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); /* Sombra suave para profundidad */
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.register {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); /* Sombra suave para profundidad */
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+/*
+  Estilos para el título principal
+*/
+h1 {
+    color: #333;
+    margin-bottom: 25px;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/*
+  Estilos para el formulario (ajustes de layout)
+*/
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espacio entre los elementos del formulario */
+}
+
+/*
+  Estilos para los campos de entrada (Email y Password)
+*/
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box; /* Asegura que el padding no aumente el width */
+    font-size: 16px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/*
+  Efecto visual al enfocar los campos de entrada
+*/
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus {
+    border-color: #007bff; /* Color primario al enfocar */
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+    outline: none; /* Eliminar el contorno por defecto del navegador */
+}
+
+/*
+  Estilos para el botón de Login
+*/
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #007bff; /* Un color de acción moderno y visible */
+    color: white;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 10px;
+}
+
+/*
+  Efecto visual al pasar el cursor por encima del botón
+*/
+button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px); /* Pequeño efecto de elevación */
+}
