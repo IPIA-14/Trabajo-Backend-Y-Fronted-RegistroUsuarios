@@ -1,10 +1,15 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext"; 
+import Navbar from "./Navbar";
+
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
+  const {GuardarToken}=useAuth()
+  const {GuardarUsuarioName}=useAuth()
 
   async function guardar(e) {
     e.preventDefault();
@@ -17,11 +22,16 @@ function Login() {
 
     const data = await respuesta.json();
     console.log("Login:", data);
+
+    GuardarToken(data.token)
+    GuardarUsuarioName(data.usuario.nombre)
+
     navigate("/prueba");
   }
 
   return (
     <form onSubmit={guardar}>
+      <Navbar />
       <h2>Login</h2>
 
       <input

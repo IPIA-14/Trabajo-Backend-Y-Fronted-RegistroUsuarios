@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Navbar from "./Navbar";
 
 function Register() {
   const [nombre, setNombre] = useState("");
@@ -20,6 +21,7 @@ function Register() {
 
   return (
     <form onSubmit={guardar}>
+      <Navbar />
       <h2>Register</h2>
 
       <input

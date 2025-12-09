@@ -4,7 +4,7 @@ const authRoute = require('./routes/authRoute');//rutas
 const cors = require('cors');
 
 app.use(cors({
-    origin: "http://localhost:5174",
+    origin: "http://localhost:5173",
     methodos: ["GET", "POST", "PUT", "DELETE"],
     allowHeaders: ["Content-Type"],
     }   

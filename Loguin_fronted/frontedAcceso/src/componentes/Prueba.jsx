@@ -1,17 +1,37 @@
-import {useEffect } from "react"
+import { useEffect } from "react";
+import { useAuth } from "../context/AuthContext";
+import Navbar from "./Navbar";
 
-function Prueba(){
-    useEffect(()=>{
-        traer();
-    },[])
-    async function traer(){
-        const respuesta = await fetch("http://localhost:4000/api/prueba")
+function Prueba() {
+    const { token, usuarioName } = useAuth();
+
+    useEffect(() => {
+        if (token) {
+            traer();
+        }
+    }, [token]);
+
+    async function traer() {
+        const respuesta = await fetch("http://localhost:4000/api/prueba", {
+            method: "GET",
+            headers: {
+                authorization: `Bearer ${token}`
+            }
+        });
         const res = await respuesta.json();
-        console.log(res)
+        console.log(res);
     }
-    
-    return(
-        <h1>Prueba</h1>
-    )
+
+    return (
+        
+        <div>
+        <Navbar></Navbar>
+            <h1>Prueba</h1>
+            <p>Hola { usuarioName}</p>
+        </div>
+        
+        
+    );
 }
-export default Prueba
+
+export default Prueba;
